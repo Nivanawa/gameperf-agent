@@ -119,7 +119,7 @@ def _extract_sensors(df: pd.DataFrame, exclude: set[str]) -> dict:
 
 
 def _load_csv(path: Path) -> Capture:
-    raw = path.read_text(errors="replace").splitlines()
+    raw = path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
     raw = [ln for ln in raw if ln.strip() != ""]
     if not raw:
         raise ValueError(f"{path} is empty")
@@ -164,7 +164,7 @@ def _load_csv(path: Path) -> Capture:
 
 
 def _load_json(path: Path) -> Capture:
-    data = json.loads(path.read_text(errors="replace"))
+    data = json.loads(path.read_text(encoding="utf-8-sig", errors="replace"))
     info = data.get("Info", {}) if isinstance(data, dict) else {}
     runs = data.get("Runs", []) if isinstance(data, dict) else []
     if not runs:
